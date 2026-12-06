@@ -1,33 +1,31 @@
-# Trackinghaus for Offscreen
+# Offscreen listening report
 
-[Open the report](https://offscreen-trackinghaus.maxpfennighaus.workers.dev/).
+[Open the public report](https://offscreen-trackinghaus.maxpfennighaus.workers.dev/).
 
-A small adaptation of [Trackinghaus](https://github.com/mxpf/trackinghaus)'s aggregate-only approach for listening rather than reading. This is a separate Cloudflare Worker and D1 database; it does not change or share counters with the Thinkinghaus installation. The dashboard is public.
+This report shows how much Offscreen is being used. It follows the aggregate-counting approach of [Trackinghaus](https://github.com/mxpf/trackinghaus), with listening measures in place of reading measures. It runs separately from the Thinkinghaus report and does not share its totals.
 
-## What the numbers mean
+## Reading the numbers
 
-- **Visits:** once per tab session per day, using a browser-local session-storage flag. These are not unique visitors. If storage is unavailable, each page opening counts.
-- **Play starts:** the first observed audio advancement after power-on or a station change. Buffering resumes and crossfades do not create extra starts.
-- **Listening hours:** observed advancement of audio while powered on, excluding pauses, buffering and seek jumps. Overlapping crossfade decks count once. Muted playback still counts; the browser cannot know whether speakers are audible.
-- **Mac download clicks:** clicks on the download link, not completed downloads or installations.
-- **Sources:** direct, search, social, or referral. No referring URL is submitted.
+- **Visits** counts a tab's first visit each day when the browser can remember it. This is not a count of individual people. If that memory is unavailable, each opening counts.
+- **Play starts** counts audio beginning after the radio is switched on or a station changes. Resuming after buffering and fading between films do not add starts.
+- **Listening hours** counts audio advancing, excluding pauses, buffering and jumps along the recording. A crossfade counts once. Muted playback still counts: the browser cannot tell whether anyone can hear the speakers.
+- **Mac download clicks** counts clicks on the download link, rather than completed downloads or installations.
+- **Sources** groups visits as direct, search, social or referral. The referring address is not submitted.
 
-The report compares seven calendar days including today with the preceding seven, using America/New_York. Today is incomplete. Counters are estimates, not billing-grade measurements: background throttling, blockers, network failures and closing the app can lose updates. Unauthenticated public collection is also susceptible to fabricated events, although only bounded, known categories are accepted. No unique-person or average-session claims are made.
+The report compares seven calendar days, including today, with the previous seven. Days follow New York time. Today's figures are incomplete.
 
-Listening sends small totals roughly once per minute, and when hiding or leaving the page. No raw event log is kept: each accepted contribution increments a daily counter directly. There are no visitor IDs, cookies, IP or user-agent fields, film titles, page paths, query strings, location coordinates, or raw referrers in the stored data. The browser submits no credentials and suppresses the HTTP referrer. Cloudflare necessarily receives network requests as the host; application request logging is disabled. Do Not Track and Global Privacy Control prevent collection, with an additional server check of their request headers.
+These are estimates. Blockers, interrupted connections, background limits and closing the player can lose updates. The public collection address can also receive fabricated events. Use the report to understand broad patterns; it cannot establish an exact audience or support billing.
 
-The browser and live-site Mac wrapper are covered. Local previews and the Android prototype are excluded. The script never controls playback, and collection failures do not interrupt it.
+## What is collected
 
-## Maintenance
+The player sends small totals about once a minute and when it is hidden or closed. Accepted totals go straight into daily counters; there is no record of individual listening events.
 
-`assets/analytics.js` samples the minimal playback snapshot exposed by `index.html`. `analytics/worker.mjs` validates counters and provides `/api/stats`. `analytics/dashboard.html` renders the report. D1 stores only `day`, `metric`, `station`, `source` and the total `value`.
+The stored data has no visitor IDs, cookies, IP addresses, browser details, film titles, page addresses, location coordinates or full referring addresses. Global Privacy Control and Do Not Track prevent collection. Cloudflare, which hosts the report, still receives the network requests; application request logging is disabled.
 
-```sh
-npx wrangler d1 execute offscreen-analytics --remote --file analytics/schema.sql
-npx wrangler deploy --config analytics/wrangler.jsonc
-npm test
-```
+The report covers the website and Mac app. Local previews and the Android prototype are excluded. Reporting failures do not interrupt the radio.
 
-Deploy the collector before publishing a changed website. Add new station IDs to the collector's allowlist when expanding the catalogue. The endpoint accepts collection only from the production site origin. A manual smoke-test counter must be subtracted after verification so it does not enter the report.
+## Maintaining the report
 
-The report reuses the Trackinghaus page style and its licensed Untitled Sans webfonts. The fonts are proprietary and are not covered by the application's GPL license; retain the same font-license restrictions documented in `NOTICE.md`.
+The [technical reference](TECHNICAL.md) explains the daily counters, hosting, setup and checks. Its commands are for someone maintaining their own installation.
+
+The report uses licensed Untitled Sans fonts. Those fonts have separate restrictions in the [license notes](../NOTICE.md) and are not covered by the application's GPL license.

@@ -1,13 +1,19 @@
-# Offscreen for the menu bar
+# Offscreen for Mac
 
-A small macOS AppKit app containing the live radio in a persistent WKWebView. Requires macOS 15.4 or later and an internet connection. Apple silicon and Intel are supported.
+The Offscreen radio in your Mac's menu bar. It needs macOS 15.4 or later and an internet connection, on either an Apple silicon or Intel Mac.
 
-Click the radio icon in the menu bar to show or hide the radio. Hiding the transparent panel retains the player. Click the ▾ beside the icon for power, the website, reload, and quit; right-click also works. Opening the menu hides the radio so it cannot cover the options. The icon turns orange while playing; hover to see the current film and station. Sleep and station controls are the same as the website. System sleep is respected.
+Click the radio icon to show or hide the player. Hiding it keeps the audio playing. Click outside the panel or press Escape to hide it again.
 
-Build with `./macos/build.sh` on a Mac with Apple's command-line developer tools. This builds a universal app and applies an ad-hoc signature. This initial build is not Developer ID signed or notarized; downloaded copies may require approval in System Settings → Privacy & Security before first launch.
+The small arrow beside the icon opens power, website, reload and quit options. Right-clicking the icon opens the same menu. The icon turns orange while audio is playing; hover over it to see the film and station.
 
-The app loads https://radio.maxpfennig.haus and receives future radio interface/catalogue changes from that site. It does not download or bundle the soundtracks, start at login, or install a background service.
+The volume, station and sleep controls work as they do on the website. The app respects system sleep. It does not start at login or install a separate background service.
 
-The app icon is a miniature of the radio, with an ivory case, speaker grille, amber screen, and concentric dial. The build converts `assets/Offscreen.png` into all standard macOS icon sizes.
+## Installation and updates
 
-The radio floats in a transparent borderless panel, with no webpage backdrop or native popover frame. Click outside or press Escape to hide it. The web view remains alive for playback.
+[Download a Mac release](https://github.com/mxpf/offscreen/releases).
+
+The app is not Developer ID signed or notarized by Apple. A downloaded copy may need approval in **System Settings → Privacy & Security** before its first launch.
+
+The app loads the live [Offscreen website](https://radio.maxpfennig.haus), so radio interface and catalogue updates arrive through that site. Film soundtracks are streamed; they are not bundled with the download.
+
+The [technical reference](TECHNICAL.md) explains how to build the app on a Mac using Apple's developer tools, along with its window and icon behaviour.
