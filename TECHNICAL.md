@@ -76,6 +76,8 @@ The main files are:
 | `media-worker/` | Audio streaming Worker |
 | `macos/` | Mac app source and build script |
 
+Edit the film and broadcast synopses in `docs/film-catalogue.md` and `docs/late-night-talk.md`. The scripts read UTF-8 and generate `assets/synopses.js` and the embedded catalogue. Run `npm test` with Python 3 available as `python`. It rebuilds both in a temporary folder and checks for drift. On Windows use `python` for the commands below.
+
 The player embeds the catalogue so it can also open directly from a local file. After editing the catalogue or station membership, regenerate that embedded data and run the checks:
 
 ```sh
